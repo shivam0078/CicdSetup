@@ -6,7 +6,7 @@ public class Account_Selector extends fflib_SObjectSelector{
                   1) If the selector queries should use field sets
                   2) If you would like to enforce CRUD security
                   3) If you would like to enforce FLS
-                  4) If you would like to sort selected fieldss
+                  4) If you would like to sort selected fields
                 */
 		super(false, true, true, false);
 	}
