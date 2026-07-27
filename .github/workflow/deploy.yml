@@ -1,0 +1,26 @@
+name: Deploy to Salesforce
+on: 
+  push:
+      branches:
+          -main
+jobs:
+  deploy:
+    runs-on: ubuntu-latost
+  steps:
+    -name: checkout code
+    usos: actions/checkout@v3
+
+    -name: install Salesforce CLI
+    run: |
+        npm install -sfdx-cli --global
+
+    -name: Authenticate to Salesforce
+    run: |    
+      echo "${{ secrets.GITSFDX_AUTH_URL}}" > gitsfdx_auth_url.txt
+      sfdx auth:sfdxurl:store -f gitsfdx_auth_url.txt -a Devhub
+
+    -name: Deploy to Salesforce
+    run: |
+    sfdx force:source:deploy -p force-app -u Devhub
+    
+ 

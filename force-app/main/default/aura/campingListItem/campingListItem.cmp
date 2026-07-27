@@ -1,0 +1,22 @@
+<aura:component >
+    <aura:attribute name="item" type="Camping_Item__c" required="true"/>
+    <p>Name:
+        <ui:outputText value="{!v.item.Name}"/>
+    </p>
+    <p>Price:
+        <lightning:formattedNumber value="{!v.item.Price__c}" style="currency"/>
+    </p>
+    <p>Quantity:
+       <lightning:input type="number" aura:id="campinglistitemform" label="Quantity"
+                             name="itemquantity"
+                             min="1"
+                             step="1"
+                             value="{!v.newItem.Quantity__c}"
+                             placeholder="0"/> </p>
+    <p>Packed:
+        <lightning:input type="toggle" label="Packed?" checked="{!v.item.Packed__c}"/>
+    </p>
+    <div>
+        <lightning:button label="Packed!" onClick="{!c.packItem}"/>
+    </div>
+</aura:component>
